@@ -1,0 +1,39 @@
+# SCGS training on the head phantom (unimodal angular kernel, 5 scalars/source).
+source_path: data/head_512/0_head
+model_path: output/head
+data_device: cuda
+eval: true
+iterations: 100000
+loss_type: mse
+use_stv: true
+n_train_cams: 100
+
+scatter_K: 1000
+per_source_sigma: true
+scatter_sigma_init: 0.30
+scatter_w_init: 1.0e-4
+scatter_seed: 0
+scatter_chunk_size: 200
+scatter_lr_scale: 1.0
+scatter_sigma_lr: 5.0e-3
+scatter_w_lr: 1.0e-2
+scatter_xyz_lr_init: 1.6e-4
+scatter_xyz_lr_final: 1.6e-6
+scatter_xyz_lr_max_steps: 100000
+
+lambda_STV_warmup: 0.5
+lambda_STV_final: 0.05
+STV_warmup_iter: 60000
+
+prune_interval: 4000
+prune_from_iter: 20000
+prune_fraction: 0.10
+prune_w_threshold: 0.0
+prune_min_K: 20
+lambda_w_l1: 1.0e-4
+
+eval_interval: 2000
+early_stop_patience: 10
+early_stop_min_delta: 0.05
+
+use_I0: true
