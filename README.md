@@ -53,18 +53,9 @@ python scripts/prepare_scatter_label.py
 ## Training
 
 ```bash
-# Head phantom (100 training views)
 python scripts/train.py --config configs/head.yaml
-
-# Clinical pelvis (50 training views)
 python scripts/train.py --config configs/pelvis.yaml
 ```
-
-Each run starts from 1000 sources and applies periodic score-based pruning
-(starting at 20,000 iterations, every 4,000 iterations, removing the weakest
-10% by weight, with a floor of 20 sources). Training runs for 100,000 iterations
-with periodic evaluation and early stopping on the global test PSNR; the best
-checkpoint is saved under `output/<name>/point_cloud/BEST_scatter_gaussians.pkl`.
 
 ## Reconstruction and visualization
 
